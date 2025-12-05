@@ -1,0 +1,13 @@
+# Dependencias de Node (Frontend)
+Frontend/node_modules/
+Frontend/dist/
+.env
+
+# Archivos compilados de .NET (Backend)
+Backend/bin/
+Backend/obj/
+.vs/
+*.user
+
+# Archivos de sistema Mac (Basura)
+.DS_Store

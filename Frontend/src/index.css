@@ -1,0 +1,91 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta Neumorphism */
+  --bg-color: #ecf0f3;  /* Gris azulado suave (Base) */
+  --text-main: #4b5563;
+  --text-light: #9ca3af;
+  --primary: #4DA1FF; /* Azul brillante similar a la referencia */
+  
+  /* Sombras Mágicas: Una clara y una oscura */
+  --shadow-light: #ffffff;
+  --shadow-dark: #cbced1;
+  
+  font-family: 'Poppins', sans-serif; /* Fuente más moderna */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clases de Utilidad para Neumorfismo */
+
+/* 1. Efecto "Flotante" (Para tarjetas y botones) */
+.neu-card {
+  background-color: var(--bg-color);
+  border-radius: 20px;
+  box-shadow: 14px 14px 20px var(--shadow-dark), 
+             -14px -14px 20px var(--shadow-light);
+}
+
+/* 2. Efecto "Hundido" (Para inputs) */
+.neu-inset {
+  background-color: var(--bg-color);
+  border-radius: 50px; /* Bordes muy redondos como la referencia */
+  box-shadow: inset 6px 6px 6px var(--shadow-dark), 
+              inset -6px -6px 6px var(--shadow-light);
+  border: none;
+}
+
+/* 3. Logo Circular Hundido/Flotante */
+.neu-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  box-shadow: 14px 14px 20px var(--shadow-dark), 
+             -14px -14px 20px var(--shadow-light);
+  /* Un borde sutil para definición */
+  border: 2px solid #f3f4f6;
+}
+
+.neu-avatar img {
+  width: 50%;
+  height: auto;
+}
+/* Añade esto a tu index.css para scrolls elegantes */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: var(--bg-color); 
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--shadow-dark);
+  border-radius: 20px;
+}
+/* --- Animación Modo Edición --- */
+@keyframes breathing-glow {
+  0% { transform: scale(1); box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light); }
+  50% { transform: scale(1.02); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+  100% { transform: scale(1); box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light); }
+}
+
+.input-dancing {
+  animation: breathing-glow 2s infinite ease-in-out;
+  border: 1px solid var(--primary) !important; /* Un borde sutil azul para resaltar */
+  color: var(--primary) !important;
+}
